@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fetch Data Table</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      padding: 30px;
+    }
+    #loader {
+      display: none;
+      text-align: center;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 class="mb-4">User Data Table</h2>
+  <button id="fetchBtn" class="btn btn-primary mb-3">Fetch Data</button>
+
+  <div id="loader">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <table class="table table-bordered table-striped" id="dataTable">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const fetchBtn = document.getElementById('fetchBtn');
+    const loader = document.getElementById('loader');
+    const tableBody = document.querySelector('#dataTable tbody');
+
+    fetchBtn.addEventListener('click', () => {
+      tableBody.innerHTML = '';
+      loader.style.display = 'block';
+
+      setTimeout(() => {
+        const data = [
+          {id: 1, name: 'Tejaswi Puram', email: 'tejaswi@example.com'},
+          {id: 2, name: 'Roshini Samala', email: 'roshini@example.com'},
+          {id: 3, name: 'Hithesh', email: 'hithesh@example.com'},
+          {id: 4, name: 'Vyshnavi', email: 'Vyshnavi@example.com'}
+        ];
+
+        data.forEach(user => {
+          const row = `<tr>
+                        <td>${user.id}</td>
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                      </tr>`;
+          tableBody.innerHTML += row;
+        });
+
+        loader.style.display = 'none';
+      }, 1500);
+    });
+  </script>
+
+</body>
+</html>
